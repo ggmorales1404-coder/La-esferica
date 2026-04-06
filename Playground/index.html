@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda de Camisas Online</title>
+  <meta name="description" content="Catalogo de camisas con carrito, checkout y pedido directo por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio">
+      <span class="brand-mark">LE</span>
+      <span class="brand-copy">
+        <strong id="brandName">La Esferica CR</strong>
+        <small>Camisas con estilo para cada ocasion</small>
+      </span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#catalogo">Catalogo</a>
+      <a href="#beneficios">Beneficios</a>
+      <button id="cartButton" class="cart-button" type="button" aria-label="Abrir carrito">
+        <span>Carrito</span>
+        <strong id="cartCount">0</strong>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">Nueva coleccion de camisas</span>
+        <h1 id="heroTitle">Encuentra tu proxima camisa favorita</h1>
+        <p id="heroText">
+          Disenos modernos, tallas para todos y una experiencia de compra directa.
+          Elige tus camisas, genera tu orden y enviala por WhatsApp en segundos.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#catalogo">Ver catalogo</a>
+          <button id="heroCartButton" class="button button-secondary" type="button">Abrir carrito</button>
+        </div>
+
+        <div class="hero-stats">
+          <article>
+            <strong>30+</strong>
+            <span>Camisas disponibles</span>
+          </article>
+          <article>
+            <strong>S - XL</strong>
+            <span>Tallas seleccionables</span>
+          </article>
+          <article>
+            <strong>24/7</strong>
+            <span>Pedidos por WhatsApp</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <span>Coleccion destacada</span>
+          <span class="tag">En tendencia</span>
+        </div>
+        <h2>Catalogo pensado para venta rapida</h2>
+        <ul class="hero-points">
+          <li>Busqueda y filtros para encontrar la camisa ideal</li>
+          <li>Carrito lateral con total y edicion de cantidades</li>
+          <li>Checkout con numero de orden unico y mensaje listo para WhatsApp</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="catalog section" id="catalogo">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Catalogo</span>
+          <h2>Camisas para todos los estilos</h2>
+        </div>
+        <p>
+          Busca por nombre, filtra por categoria o precio y elige la talla antes de agregar al carrito.
+        </p>
+      </div>
+
+      <div class="filters">
+        <label class="field">
+          <span>Buscar</span>
+          <input id="searchInput" type="search" placeholder="Ej. camisa lino, clasica, oversize...">
+        </label>
+
+        <label class="field">
+          <span>Categoria</span>
+          <select id="categoryFilter">
+            <option value="all">Todas</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Precio maximo</span>
+          <select id="priceFilter">
+            <option value="all">Sin limite</option>
+            <option value="25">Hasta $25</option>
+            <option value="35">Hasta $35</option>
+            <option value="45">Hasta $45</option>
+            <option value="60">Hasta $60</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="catalog-meta">
+        <p id="resultsCount">0 productos</p>
+        <button id="clearFilters" class="button button-ghost" type="button">Limpiar filtros</button>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section class="benefits section" id="beneficios">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Por que esta tienda funciona</span>
+          <h2>Disenada para convertir visitas en pedidos</h2>
+        </div>
+      </div>
+
+      <div class="benefit-grid">
+        <article class="benefit-card">
+          <h3>Compra guiada</h3>
+          <p>El cliente elige modelo, talla y cantidad sin perderse entre pasos innecesarios.</p>
+        </article>
+        <article class="benefit-card">
+          <h3>Orden automatica</h3>
+          <p>Cada compra genera un numero unico para que puedas dar seguimiento rapido a cada pedido.</p>
+        </article>
+        <article class="benefit-card">
+          <h3>WhatsApp listo</h3>
+          <p>El pedido se convierte en un mensaje prellenado para que el cierre ocurra en tu chat.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="overlay" class="overlay hidden"></div>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow">Tu pedido</span>
+        <h2>Carrito de compras</h2>
+      </div>
+      <button id="closeCartButton" class="icon-button" type="button" aria-label="Cerrar carrito">x</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button id="checkoutButton" class="button button-primary button-full" type="button">Continuar compra</button>
+    </div>
+  </aside>
+
+  <section id="checkoutModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card">
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow">Checkout</span>
+          <h2>Completa tus datos</h2>
+        </div>
+        <button id="closeCheckoutButton" class="icon-button" type="button" aria-label="Cerrar checkout">x</button>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <label class="field">
+          <span>Nombre completo</span>
+          <input type="text" name="name" placeholder="Tu nombre" required>
+        </label>
+        <label class="field">
+          <span>Telefono</span>
+          <input type="tel" name="phone" placeholder="Tu telefono" required>
+        </label>
+        <label class="field">
+          <span>Direccion</span>
+          <textarea name="address" rows="3" placeholder="Direccion de entrega" required></textarea>
+        </label>
+        <button class="button button-primary button-full" type="submit">Confirmar pedido</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="confirmationModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card confirmation-card">
+      <span class="eyebrow">Pedido confirmado</span>
+      <h2>Tu orden esta lista</h2>
+      <p id="orderNumber" class="order-number">ORD-00000000-000</p>
+      <div id="orderSummary" class="order-summary"></div>
+      <a id="whatsAppLink" class="button button-primary button-full" href="#" target="_blank" rel="noopener noreferrer">
+        Enviar pedido por WhatsApp
+      </a>
+      <button id="newOrderButton" class="button button-secondary button-full" type="button">Seguir comprando</button>
+    </div>
+  </section>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
